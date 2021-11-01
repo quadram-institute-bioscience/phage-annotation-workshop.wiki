@@ -1,6 +1,6 @@
 # Finding genes
 ## ORF calling
-The first step in finding genes in genomes, is finding the Open Reading Frames (ORFs). There is currently no consensus on the definition of an ORF which can cause confusion. For the purposes of this training, an ORF is defined as a sequence of DNA in a single frame between two stop codons. 
+The first step in finding genes in genomes, is finding the Open Reading Frames (ORFs). There is currently no consensus on the definition of an ORF which can cause confusion. For the purposes of this training, an ORF is defined as a sequence of DNA in a single frame between a start codon and a stop codon. This means that each stretch of DNA can contain many different ORFs, many of which are nested within larger ORFs.  
 
 #### Exercise 1 (optional)
 Take the first 50,000 bp of your phage genome and use the NCBI tool [ORFfinder](https://www.ncbi.nlm.nih.gov/orffinder/) to delineate all possible ORFs in your genome.  
@@ -24,7 +24,8 @@ prokka
   
 There are quite a few options to choose from here, but not all will be useful at this stage when having a first look. Replace `<phage-name>` with the name of your phage and `<genome-file.fasta>` with the name of the file containing the phage genome. 
 ````
-prokka --kingdom Viruses --gcode 11 --outdir prokka_<phage-name>_test1 <genome-file.fasta>
+prokka --kingdom Viruses --gcode 11 --outdir prokka_<phage-name> <genome-file.fasta>
 ````  
+
 
  
