@@ -78,4 +78,16 @@ FEATURES             Location/Qualifiers
 
 ```
 
-## 
+## Manual curation of CDSs
+Here's where phage annotation truly gets tricky. No annotation tool accurately predicts all CDSs for all phages. Without doing any laboratory experiments, having a good look at your data will help find most of the "missing" CDSs. 
+  
+The first step is downloading your annotated phage genome to your computer to have a look. 
+> link to scp explanation here
+
+### On Mac/Linux
+The easiest way is to open a new tab or window in the terminal and use scp.
+```bash
+# use cd to navigate to the folder where you want to download your file(s).
+scp <climb-address>:<path-to-file-on-climb> .
+```
+
