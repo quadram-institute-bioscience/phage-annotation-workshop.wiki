@@ -90,4 +90,8 @@ The easiest way is to open a new tab or window in the terminal and use scp.
 # use cd to navigate to the folder where you want to download your file(s).
 scp <climb-address>:<path-to-file-on-climb> .
 ```
+### On Windows
+We suggest you use the software WinScp to download files, guide documents can be found [here](https://winscp.net/eng/docs/guide_connect).
 
+### Visualisation with UGene
+I (Evelien) have started to use [UniPro UGene](https://doc.ugene.net/wiki/display/UM38/Unipro+UGENE+User+Manual) as my main visualisation and data exploration software.  
