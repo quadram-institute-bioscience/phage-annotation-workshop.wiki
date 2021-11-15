@@ -121,7 +121,10 @@ If you've had to perform these actions, you will have to rerun prokka to proceed
 IMPORTANT: This method of reorienting the genome assumes that the assembly is otherwise correct and circular, i.e. no assembler-based repeats at the ends of the original contig and no missing sections. Use read mapping and - if necessary - PCR for verification. 
 
 #### Checking the CDS annotations
+Take your time to scroll through the gene annotations in UGene. Verify that there aren't missing CDSs, by looking for unannotated stretches of sequence.   
+Make a note of locations where regulatory features may be present, e.g in the 5' end of a genome with defined ends, or in the intergenic region between CDSs on opposite strands.
 
+ 
 
 
 
