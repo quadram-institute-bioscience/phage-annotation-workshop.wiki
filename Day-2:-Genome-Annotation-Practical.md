@@ -99,6 +99,33 @@ I (Evelien) have started to use [UniPro UGene](https://doc.ugene.net/wiki/displa
 #### Open the GenBank file
 You may want to make a project specific for this workshop. Then open the `.gbf` file created by prokka. This will automatically open 3 tracks in the UGene interface: the predicted features at the top, then a zoomed in track of the nucleotide sequence and the six translation frames with any annotations, and a list with features. 
 
+#### Checking the orientation of the genome
+If you haven't checked the orientation of the genome in a previous step, you can have a quick look with UGene. If there's a reference genome that has nucleotide similarity, you can use the dotplot feature. If you know what the first CDSs is and on what strand, you can also check those. Sometimes, opening the circularised genome has been an arbitrary decision taken by scientists a couple of decades ago, sometimes it's up to you. 
+
+Here, we'll use the example of T4. The [2003 publication by Miller and colleagues](https://pubmed.ncbi.nlm.nih.gov/12626685/) describes: 
+> Genes are listed sequentially as they appear in the GenBank file (accession no. AF158101), clockwise on the circular map (by convention) starting with the first base 5' of _rIIB_. 
+
+Looking at TABLE 1 of that publication, we can see that _rIIB_ is encoded on the complementary strand. 
+
+Now, we have to find the _rIIB_ gene, make sure that it in the reverse position (from right to left), find the start codon, take one base upstream and reopen the genome at that position. Once the correct coordinate is found, the genome can be reoriented using the `seqkit` suite of tools. 
+
+```bash
+# first I made the reverse complement
+seqkit seq T4-illumina.fasta -r -p > T4i_rc.fasta
+
+# then I am using the coordinate of the start codon to restart
+seqkit restart -i <integer> T4i_rc.fasta > T4i_rcr.fasta
+```
+If you've had to perform these actions, you will have to rerun prokka to proceed to the next step. 
+
+IMPORTANT: This method of reorienting the genome assumes that the assembly is otherwise correct and circular, i.e. no assembler-based repeats at the ends of the original contig and no missing sections. Use read mapping and - if necessary - PCR for verification. 
+
+#### Checking the CDS annotations
+
+
+
+
+  
 
 
  
