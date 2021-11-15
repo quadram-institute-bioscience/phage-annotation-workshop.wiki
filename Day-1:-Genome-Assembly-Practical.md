@@ -105,5 +105,21 @@ that is a good way not to waste space in our system:
 fastq-dump --split-3 --gzip SRR1714822 -O ./raw_reads
 ```
 
-## 3️⃣ Preliminary checks
+## :three: The tools we'll use
 
+Sometime it's necessary to create a "workbench" with the tools needed for a task.
+Conda allows to create environments. One of the advantages of conda environments
+is that they can confine conflicting software in isolated spaces, so we can use
+tools that otherwise would not happily coexist in the same machine.
+
+Let's try to create a "denovo" environment with the tools we are going to use:
+```bash
+mamba create -n Denovo seqfu multiqc fastp unicycler spades prokka blast eggnog-mapper
+```
+## :four: Preliminary checks
+
+
+
+## :five:  Assembly 
+
+## :six: Automatic annotation with Prokka
