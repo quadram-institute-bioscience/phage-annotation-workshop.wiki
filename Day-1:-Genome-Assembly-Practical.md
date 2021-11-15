@@ -25,7 +25,7 @@ conda --version
 If you see something like _conda 4.9.2_ you got it! If you receive the _command not found_ error
 you can try with `source ~/.bashrc`, that will refresh your settings.
 
-To save some typing, it's wise to add the "conda-forge" channel to your configuration,
+To save some typing, it's wise to add the "conda-forge" channel to your configuration,
 and optionally also "bioconda":
 
 ```bash
@@ -33,7 +33,50 @@ conda config --append channels conda-forge
 conda config --append channels bioconda
 ```
 
-## 2️⃣ Getting a dataset from a public databank
+If you end your practical now, you already learnt how to install 99% of the tools you might ever need,
+and we think it's fantastic.
+
+### Installing mamba
+
+The first package we will install is a faster version of "conda", called "mamba":
+
+```bash
+conda install mamba
+```
+
+### Getting the workshop files
+
+This repository comes with some scripts, and we will add more during the workshop.
+You can download it in your home by
+
+```bash
+cd
+git clone https://quadram-institute-bioscience/phage-annotation-workshop
+```
+
+This will create a `phage-annotation-workshop` directory in your home, and we will
+some file it contains later.
+
+## 2️⃣ Getting your raw datasets
+
+### From our kitchen
+
+Dr. Teagan Brown (from Evelien's lab) prepared DNA for sequencing from both 
+[phage T4](https://en.wikipedia.org/wiki/Escherichia_virus_T4) and 
+[phage T7](https://en.wikipedia.org/wiki/T7_phage). The raw data is 
+[**available on Zenodo**](https://doi.org/10.5281/zenodo.5702366).
+
+We can download the files also from the command line as:
+
+```bash
+bash ~/phage-annotation-workshop/scripts/get-data.sh
+```
+
+### From public datasets (optional)
+
+It can be convenient to download datasets to test our methods on publicly
+available repositories. In our case we might want to fish some reads for 
+phage T4.
 
 Using a tool like [SRA Explorer](https://sra-explorer.info) we can identify
 datasets of interests in the public repositories.
