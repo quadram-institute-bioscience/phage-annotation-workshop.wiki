@@ -42,13 +42,17 @@ conda install -c conda-forge mamba
 :bulb: In our server two channels are pre-enabled: _conda-forge_ and _bioconda_, so we don't
 need to specify them with the `-c CHANNEL` parameter.
 
-### Getting the workshop files
+### [Optional] Getting the workshop files
 
-This repository comes with some scripts, and we will add more during the workshop.
-You can download it in your home by
+The workshop server is loaded with some scripts that are also publicly available from this
+repository.
+
+You can download it in your home by:
 
 ```bash
+# type "cd" only to go to the home directory
 cd
+# Then download the repository (clone it)
 git clone https://github.com/quadram-institute-bioscience/phage-annotation-workshop.git
 ```
 
