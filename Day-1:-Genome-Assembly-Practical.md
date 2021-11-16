@@ -126,6 +126,59 @@ mamba create -n ws skesa multiqc fastp unicycler spades prokka blast=2.9 eggnog-
 
 ## :four: Preliminary checks
 
+### Read stats
+First, let's count the number of reads in our Illumina dataset with
+[seqfu stats](https://telatin.github.io/seqfu2/tools/stats.html), which will
+also print some statistics on the read lengths (`-n` will enable a  _nice_ user-friendly output,
+otherwise we can use `--csv` to copy and paste to a spreadsheet):
+
+```bash
+seqfu stats -n /data/reads/illumina/*.fastq.gz
+```
+
+We can similarly proceed with the long reads:
+
+```bash
+seqfu stats -n /data/reads/ont/*.fastq.gz
+```
+
+### Quality profiles
+
+A well known package to profile the quality scores of FASTQ datasets is
+[FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
+
+```bash
+# Let's create a directory where to store the output files
+mkdir ~/qc
+
+# Let's run the fastQC on Illumina reads
+fastqc -o ~/qc /data/reads/illumina/*.fastq.gz
+
+# [OPTIONAL] Profiling Nanopore reads requires more threads
+fastqc -o ~/qc /data/reads/ont/*.fastq.gz --threads 4
+```
+
+⚠️  To check how the reports look like, check this [web directory](http://phage.seq.space/FastQC/).
+
+### Quality filtering
+
+If we want to either discard very noisy reads, or trim the reads where the quality degrades,
+we can use tools like [fastp](https://github.com/OpenGene/fastp).
+
+:bulb: Fastp also produces nice reports of the quality before and after the filtering, making
+FastQC not necessary.
+
+Our datasets are fine, but we can try a bit of trimming to our T4. For long commands remember that 
+we can add a `\` to prevent the linebreak to be interpreted as "Run the command".
+
+```bash
+fastp -i /data/reads/illumina/T4_R1.fastq.gz -I /data/reads/illumina/T4_R2.fastq.gz \
+  -o filtered/T4_R1.fq.gz -O filtered/T4_R2.fq.gz \
+  --length_required 100  --detect_adapter_for_pe  \
+  --cut_tail -j qc/T4.json -h qc/T4.html
+```
+
+:bulb: You can check the HTML report from [this page](http://phage.seq.space/fastp/T4.html).
 
 
 ## :five:  Assembly 
@@ -137,3 +190,19 @@ like "Spades", while others are designed to only work with long reads (like "fly
 
 Here we will use [Skesa](https://github.com/ncbi/SKESA) from NCBI to assemble the Illumina reads:
 
+```bash
+# First we will create an output directory
+mkdir ~/assembly
+
+# Then we can run skesa using 4 cores on our "filtered" T4 reads
+skesa --cores 4 --reads filtered/T4_R1.fq.gz filtered/T4_R2.fq.gz > ~/assembly/T4.fasta
+
+# and the original T7 reads
+skesa --cores 4 --reads /data/reads/illumina/T7_R{1,2}.fastq.gz > ~/assembly/T7.fasta 
+```
+
+How many contigs did we get? How long?
+
+```bash
+seqfu stats -n ~/assembly/*.fasta
+```
