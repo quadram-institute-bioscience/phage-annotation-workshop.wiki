@@ -144,7 +144,7 @@ seqfu stats -n /data/reads/ont/*.fastq.gz
 
 ### Quality profiles
 
-A well known package to profile the quality scores of FASTQ datasets is
+A well-known package to profile the quality scores of FASTQ datasets is
 [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
 
 ```bash
@@ -158,7 +158,7 @@ fastqc -o ~/qc /data/reads/illumina/*.fastq.gz
 fastqc -o ~/qc /data/reads/ont/*.fastq.gz --threads 4
 ```
 
-⚠️  To check how the reports look like, check this [web directory](http://phage.seq.space/FastQC/).
+:mag: To check how the reports look like, check this [web directory](http://phage.seq.space/FastQC/).
 
 ### Quality filtering
 
@@ -178,12 +178,12 @@ fastp -i /data/reads/illumina/T4_R1.fastq.gz -I /data/reads/illumina/T4_R2.fastq
   --cut_tail -j qc/T4.json -h qc/T4.html
 ```
 
-:bulb: You can check the HTML report from [this page](http://phage.seq.space/fastp/T4.html).
+:mag: You can check the HTML report from [this page](http://phage.seq.space/fastp/T4.html).
 
 
 ## :five:  Assembly 
 
-There are several tools for the _de novo_ assembly of short reads. A powerful pipeline that 
+There are several tools for the _de novo_ assembly of short reads. A powerful pipeline that
 allows the hybrid assembly of long and short reads is called "Unicycler", and it's particularly
 well suited to assemble bacterial isolates. Some tools are more commonly used with short reads,
 like "Spades", while others are designed to only work with long reads (like "flye").
@@ -195,7 +195,7 @@ Here we will use [Skesa](https://github.com/ncbi/SKESA) from NCBI to assemble th
 mkdir ~/assembly
 
 # Then we can run skesa using 4 cores on our "filtered" T4 reads
-skesa --cores 4 --reads filtered/T4_R1.fq.gz filtered/T4_R2.fq.gz > ~/assembly/T4.fasta
+skesa --cores 4 --reads ~/filtered/T4_R1.fq.gz ~/filtered/T4_R2.fq.gz > ~/assembly/T4.fasta
 
 # and the original T7 reads
 skesa --cores 4 --reads /data/reads/illumina/T7_R{1,2}.fastq.gz > ~/assembly/T7.fasta 
@@ -224,6 +224,6 @@ PhageTerm -f /data/reads/illumina/T4_R1.fastq.gz \
    -c 4 -n T4
 ```
 
-:bulb: You can check the results from [our server page](http://phage.seq.space/phageterm).
+:mag:  You can check the results from [our server page](http://phage.seq.space/phageterm).
 
-📘  We have a stand-alone tutorial on [PhageTerm](PhageTerm-installation-notes)
+:book: We have a stand-alone tutorial on [PhageTerm](PhageTerm-installation-notes)
