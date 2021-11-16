@@ -35,8 +35,12 @@ and we think it's fantastic.
 The first package we will install is a faster version of "conda", called "mamba":
 
 ```bash
-conda install mamba
+# This command will instal the package "mamba" from the "conda-forge" channel
+conda install -c conda-forge mamba
 ```
+
+:bulb: In our server two channels are pre-enabled: _conda-forge_ and _bioconda_, so we don't
+need to specify them with the `-c CHANNEL` parameter.
 
 ### Getting the workshop files
 
