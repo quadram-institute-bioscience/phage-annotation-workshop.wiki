@@ -1,5 +1,9 @@
 # _De novo_ assembly of a phage genome
 
+Following the instructions we shared via e-mail, log in into the training 
+server. If you use PuTTY you will see a terminal like this:
+
+![terminal emulator](https://github.com/quadram-institute-bioscience/phage-annotation-workshop/blob/main/notes/putty.png)
 
 ## :one: Our tool shelf
 
