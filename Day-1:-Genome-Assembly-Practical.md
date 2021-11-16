@@ -51,7 +51,7 @@ git clone https://github.com/quadram-institute-bioscience/phage-annotation-works
 This will create a `phage-annotation-workshop` directory in your home, and we will
 some file it contains later.
 
-## 2️⃣ Getting your raw datasets
+## :two: Getting your raw datasets
 
 ### From our kitchen
 
@@ -207,7 +207,7 @@ How many contigs did we get? How long?
 seqfu stats -n ~/assembly/*.fasta
 ```
 
-## 6️⃣ PhageTerm analysis
+## :six: PhageTerm analysis
 
 [PhageTerm](https://pubmed.ncbi.nlm.nih.gov/28811656/) will analyse the coverage of the raw reads across 
 the assembly to evaluate the phage genome structure.
