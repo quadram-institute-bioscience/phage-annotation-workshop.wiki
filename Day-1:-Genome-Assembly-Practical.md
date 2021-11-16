@@ -225,4 +225,5 @@ PhageTerm -f /data/reads/illumina/T4_R1.fastq.gz \
 ```
 
 :bulb: You can check the results from [our server page](http://phage.seq.space/phageterm).
+
 📘  We have a stand-alone tutorial on [PhageTerm](PhageTerm-tutorial)
