@@ -1,7 +1,7 @@
 # _De novo_ assembly of a phage genome
 
 
-## 1️⃣ Our tool shelf
+## :one: Our tool shelf
 
 A very common nightmare for a bioinformatician is the need of installing a new tool.
 Thankfully, we have a great friend to help us in doing so: the
