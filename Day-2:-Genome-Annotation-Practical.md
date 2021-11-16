@@ -187,8 +187,18 @@ The output is a simple text file with the stem-loop structure indicated in blue 
 ``` 
 Try it out for yourself. You can copy-paste the stem-loop sequence into the search field of UGene and use the `Add annotation` feature to include terminators. 
 
+As far as we know, there are no tools looking for phage rho-dependent terminators. 
 
+## Promoters
+Promoters are tricky, because there can be multiple different promoter sequence motifs within one phage, e.g. early, middle & late, or phage-specific promoters recognised by the phage RNA polymerase (if it encodes one). If the bacterial promoter sequences are well characterised, you can use these. Otherwise, a pattern recognition search upstream of each CDSs works best to find new promoters. 
+  
+First, we'll need to extract the upstream sequences. We will use the script created by Andrea: [getUpstreamFromGbk](https://gist.github.com/telatin/0291a9d281dd736b6c5a38700c20168b) 
+```bash
+python ~/Documents/Bioinformatics/scripts/getUpstreamFromGbk.py -i prokka_T4i_rcr/PROKKA_11152021_T4i_rcr.gbf  -o upstream_T4i_rcr -l 100 
+````
 
+Then we can use the output file to search for patterns using [MEME](https://meme-suite.org/meme/). 
+If all goes well, you will be able to find conserved ribosome binding site motifs and at least one putative promoter sequence. As with the terminators, you will now need to verify whether these promoters are logically situated given the location of the CDSs.  
 
  
 
