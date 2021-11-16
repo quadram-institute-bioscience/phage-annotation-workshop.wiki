@@ -206,3 +206,22 @@ How many contigs did we get? How long?
 ```bash
 seqfu stats -n ~/assembly/*.fasta
 ```
+
+## 6️⃣ PhageTerm analysis
+
+[PhageTerm](https://pubmed.ncbi.nlm.nih.gov/28811656/) will analyse the coverage of the raw reads across 
+the assembly to evaluate the phage genome structure.
+
+```bash
+PhageTerm -f /data/reads/illumina/T7_R1.fastq.gz \
+   -p  /data/reads/illumina/T7_R2.fastq.gz \
+   -r ~/phage/assemblies/skesa/T7.fasta \
+   -c 4 -n T7
+
+PhageTerm -f /data/reads/illumina/T4_R1.fastq.gz \
+   -p  /data/reads/illumina/T4_R2.fastq.gz \
+   -r ~/phage/assemblies/skesa/T4.fasta \
+   -c 4 -n T4
+```
+
+:bulb: You can check the results from [our server page](http://phage.seq.space/phageterm).
