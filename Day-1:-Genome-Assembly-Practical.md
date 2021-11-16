@@ -11,30 +11,24 @@ installation of multiple versions of the same tool, thanks to the ability (and m
 often, the necessity) of confining one or more tools in a dedicated space, called
 _environment_.
 
-Your first step is to install Miniconda:
-
-* [Written tutorial](https://telatin.github.io/microbiome-bioinformatics/Install-Miniconda/)
-* [Screencast (YouTube)](https://www.youtube.com/watch?v=bbIG5d3bOmk)
-
-Check that the installation was successful by typing:
+To install Miniconda in our server follow these commands:
 
 ```bash
+bash /data/tools/Miniconda3-latest-Linux-x86_64.sh -b
+source ~/.bashrc
 conda --version
 ```
 
 If you see something like _conda 4.9.2_ you got it! If you receive the _command not found_ error
 you can try with `source ~/.bashrc`, that will refresh your settings.
 
-To save some typing, it's wise to add the "conda-forge" channel to your configuration,
-and optionally also "bioconda":
-
-```bash
-conda config --append channels conda-forge
-conda config --append channels bioconda
-```
-
 If you end your practical now, you already learnt how to install 99% of the tools you might ever need,
 and we think it's fantastic.
+
+💡 Further readings (if you want to install Miniconda on your machine):
+
+* [Written tutorial](https://telatin.github.io/microbiome-bioinformatics/Install-Miniconda/)
+* [Screencast (YouTube)](https://www.youtube.com/watch?v=bbIG5d3bOmk)
 
 ### Installing mamba
 
@@ -66,10 +60,11 @@ Dr. Teagan Brown (from Evelien's lab) prepared DNA for sequencing from both
 [phage T7](https://en.wikipedia.org/wiki/T7_phage). The raw data is 
 [**available on Zenodo**](https://doi.org/10.5281/zenodo.5702366).
 
-We can download the files also from the command line as:
+:bulb: These datasets are in our server in a shared directory: `/data/reads`. 
+You can list the files with the following command:
 
 ```bash
-bash ~/phage-annotation-workshop/scripts/get-data.sh
+find /data/reads/
 ```
 
 ### From public datasets (optional)
@@ -107,19 +102,38 @@ fastq-dump --split-3 --gzip SRR1714822 -O ./raw_reads
 
 ## :three: The tools we'll use
 
-Sometime it's necessary to create a "workbench" with the tools needed for a task.
-Conda allows to create environments. One of the advantages of conda environments
+Sometimes it's necessary to create a "workbench" with the tools needed for a task.
+Conda allows creating environments. One of the advantages of conda environments
 is that they can confine conflicting software in isolated spaces, so we can use
 tools that otherwise would not happily coexist in the same machine.
 
-Let's try to create a "denovo" environment with the tools we are going to use:
+In our machine, we have a template file `/data/tools/env.yaml` 
+to create an environment with the required packages with 
+the following command:
+
 ```bash
-mamba create -n Denovo seqfu multiqc fastp unicycler spades prokka blast eggnog-mapper
+# Create a "ws" using a file with the exact composition (env.yaml)
+mamba env create -n ws --file /data/tools/env.yaml
+``` 
+
+:bulb: Let's try to create a "ws" environment with the tools we are going to use:
+
+```bash
+# Do not run this during the workshop :)
+# This will create the environment only specifying a set of packages and the resulting versions might vary
+mamba create -n ws skesa multiqc fastp unicycler spades prokka blast=2.9 eggnog-mapper biopython
 ```
+
 ## :four: Preliminary checks
 
 
 
 ## :five:  Assembly 
 
-## :six: Automatic annotation with Prokka
+There are several tools for the _de novo_ assembly of short reads. A powerful pipeline that 
+allows the hybrid assembly of long and short reads is called "Unicycler", and it's particularly
+well suited to assemble bacterial isolates. Some tools are more commonly used with short reads,
+like "Spades", while others are designed to only work with long reads (like "flye").
+
+Here we will use [Skesa](https://github.com/ncbi/SKESA) from NCBI to assemble the Illumina reads:
+
