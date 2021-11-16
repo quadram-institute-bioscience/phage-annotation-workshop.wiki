@@ -45,7 +45,7 @@ You can download it in your home by
 
 ```bash
 cd
-git clone https://quadram-institute-bioscience/phage-annotation-workshop
+git clone https://github.com/quadram-institute-bioscience/phage-annotation-workshop.git
 ```
 
 This will create a `phage-annotation-workshop` directory in your home, and we will
