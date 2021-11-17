@@ -1,4 +1,4 @@
-# 1️⃣ : ORF calling
+# 1️⃣ ORF calling
 The first step in finding genes in genomes, is finding the Open Reading Frames (ORFs). There is currently no consensus on the definition of an ORF which can cause confusion. For the purposes of this training, an ORF is defined as a sequence of DNA in a single frame between a start codon and a stop codon. This means that each stretch of DNA can contain many different ORFs, many of which are nested within larger ORFs.  
 
 ## Optional exercise
@@ -7,7 +7,7 @@ Use phage-appropriate parameters for the ORF length, genetic code and start codo
 What happens when you change the parameters?  
 Do the ORFs predicted here meet our definition of an ORF?
   
-# 2️⃣ : Assigning the Coding Sequences (CDSs)
+# 2️⃣ Assigning the Coding Sequences (CDSs)
 A protein coding sequence is that section of the ORF delineated by a start codon and a stop codon. But for the CDS to encode actual proteins, there needs to be a bacterial ribosome-binding site (Shine Dalgarno sequence) upstream from the start codon. Look for the consensus sequence `AGGAGG`, or 4-mer or 5-mer permutations of this sequence, predicted in the majority of bacteriophages [(Krishnamurthy & Wang, 2018)](https://www.sciencedirect.com/science/article/pii/S0042682218300060).
 
 ## Combining the predictions
@@ -77,7 +77,7 @@ FEATURES             Location/Qualifiers
 
 ```
 
-# 3️⃣ : Manual curation of CDSs
+# 3️⃣ Manual curation of CDSs
 Here's where phage annotation truly gets tricky. No annotation tool accurately predicts all CDSs for all phages. Without doing any laboratory experiments, having a good look at your data will help find most of the "missing" CDSs. 
   
 The first step is downloading your annotated phage genome to your computer to have a look. 
@@ -145,7 +145,7 @@ Prokka also cleans up a lot of the product names. You can check the `.log` file 
 
 In general, keep the annotations simple. If you have additional information on a gene, you can use the `/note` qualifier. Check whether all products comply with what you learned during the lecture. 
   
-# 5️⃣ : Adding additional functional information
+# 5️⃣ Adding additional functional information
 
 We can update the predictions manually by incorporating data from BLAST and from HMM searches. There are a couple of different ways of performing these searches:
 1. Using the BLAST interface of [NCBI](https://blast.ncbi.nlm.nih.gov/Blast.cgi). Make sure to limit your search to `viruses (taxid:10239)` or `Caudoviricetes (taxid:2731619)` for tailed phages, to reduce computational demands. The entire nucleotide or protein database can be used in cases where no homology is found, but might not yield a result. 
@@ -156,7 +156,7 @@ We can also add other information on features to the CDS annotations, such as pr
 
 All changes can be made in UGene using the `add` button or the `edit` buttons to add new qualifiers, features or change the names. 
 
-# 6️⃣ : Regulatory elements
+# 6️⃣ Regulatory elements
 Regulatory elements do not have to be annotated in phage genomes for them to be deposited as complete genomes, but it is good practice to do so. 
 
 ## Terminators
@@ -200,7 +200,7 @@ python ~/Documents/Bioinformatics/scripts/getUpstreamFromGbk.py -i prokka_T4i_rc
 Then we can use the output file to search for patterns using [MEME](https://meme-suite.org/meme/). 
 If all goes well, you will be able to find conserved ribosome binding site motifs and at least one putative promoter sequence. As with the terminators, you will now need to verify whether these promoters are logically situated given the location of the CDSs.  
 
-# :seven: Tidying up your GenBank file
+# 7️⃣ Tidying up your GenBank file
 ## Adding source modifiers
 A very important item on your to-do list for phage genomics, should be providing the correct metadata for each genome. This can be done by providing the necessary source modifiers in your GenBank file, or at the time of submission.  
 
