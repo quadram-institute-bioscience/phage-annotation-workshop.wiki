@@ -217,7 +217,9 @@ sed 's/\/inference//g' PROKKA_T4.gbk > clean.gbk
 # the \ is used to escape the / and identify it as the start of the string that is searched for
 ```
 
+# 8️⃣ Submission to INSDC
 
+At this point, we're suggesting you check out the guidance by NCBI in the [The GenBank Submissions Handbook](https://www.ncbi.nlm.nih.gov/books/NBK51157/). We hope to update this with more practical tips and tricks soon. 
 
   
 
