@@ -2,7 +2,7 @@
 
 * **Keynote**: Phage genomics and diversity, Evelien Adriaenssens
 
-* **Screen cast**: _de novo_ assembly, Andrea Telatin
+* **Screencast**: [_De novo_ assembly of short reads](Day-1:-Genome-Assembly-Practical), Andrea Telatin
 
 
 ## Day 2
@@ -15,4 +15,4 @@
 
 * **Keynote**: Classification of Phages, Evelien Adriaenssens
 
-* **Screen cast**: Multiple Sequence Alignment, Tree generation IQTree, Evelien and Andrea
+* **Screencast**: Multiple Sequence Alignment, Tree generation IQTree, Evelien and Andrea
