@@ -106,14 +106,14 @@ Here, we'll use the example of T4. The [2003 publication by Miller and colleague
 
 Looking at TABLE 1 of that publication, we can see that _rIIB_ is encoded on the complementary strand. 
 
-Now, we have to find the _rIIB_ gene, make sure that it in the reverse position (from right to left), find the start codon, take one base upstream and reopen the genome at that position. Once the correct coordinate is found, the genome can be reoriented using the `seqkit` suite of tools. 
+Now, we have to find the _rIIB_ gene, make sure that it in the reverse position (from right to left), find the start codon, take one base upstream and reopen the genome at that position. Once the correct coordinate is found, the genome can be reoriented using the `seqfu` suite of tools. 
 
 ```bash
 # first I made the reverse complement
-seqkit seq T4-illumina.fasta -r -p > T4i_rc.fasta
+seqfu rc T4-illumina.fasta > T4i_rc.fasta
 
 # then I am using the coordinate of the start codon to restart
-seqkit restart -i <integer> T4i_rc.fasta > T4i_rcr.fasta
+seqfu rotate -i <integer> T4i_rc.fasta > T4i_rcr.fasta
 ```
 If you've had to perform these actions, you will have to rerun prokka to proceed to the next step. 
 
