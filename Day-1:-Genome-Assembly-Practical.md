@@ -238,4 +238,12 @@ PhageTerm -f /data/reads/illumina/T4_R1.fastq.gz \
 
 :mag:  You can check the results from [our server page](http://phage.seq.space/phageterm).
 
+The report on phage T4 only flags it as _permuted_ (which is correct).
+
+![PhageTerm T4](https://github.com/quadram-institute-bioscience/phage-annotation-workshop/blob/main/notes/t4term.png?raw=true)
+
+The report on phage T7 is more interesting, as it detected a high coverage region that is due to the overlap of identical terminal repeats, allowing us to "rotate" the genome selecting the start where the DTR starts.
+
+![PhageTerm T7](https://github.com/quadram-institute-bioscience/phage-annotation-workshop/blob/main/notes/t7term.png?raw=true)
+
 :book: We have a stand-alone tutorial on [PhageTerm](PhageTerm-installation-notes)
