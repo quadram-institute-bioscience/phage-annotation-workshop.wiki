@@ -2,7 +2,7 @@
 
 * **Keynote**: Phage genomics and diversity, Evelien Adriaenssens
 
-* **Screencast**: [_De novo_ assembly of short reads](Day-1:-Genome-Assembly-Practical), Andrea Telatin
+* **Screencast**: [_De novo_ assembly of short reads](Day-1%3A-Genome-Assembly-Practical), Andrea Telatin
 
 
 ## Day 2
