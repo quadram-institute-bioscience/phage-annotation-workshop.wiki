@@ -157,7 +157,7 @@ We can also add other information on features to the CDS annotations, such as pr
 All changes can be made in UGene using the `add` button or the `edit` buttons to add new qualifiers, features or change the names. 
 
 # 6️⃣ : Regulatory elements
-Regulatory elements do not have to be annotated in phage genomes for them to , but it is good practice to do so. 
+Regulatory elements do not have to be annotated in phage genomes for them to be deposited as complete genomes, but it is good practice to do so. 
 
 ## Terminators
 We will use the programme [ARNold](http://rssf.i2bc.paris-saclay.fr/toolbox/arnold/index.php) to predict stem-loop structures that could represent rho-independent terminators. All you need to do is paste the nucleotide sequence of your phage genome in the webserver and click `Run`. 
