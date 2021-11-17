@@ -1,6 +1,6 @@
 # Lecture on Phage genomic diversity, sequencing and assembly
 
-🎥 [YouTube video of live lecture](https://youtu.be/D9yZEEErz38)
+🎥 [YouTube video of live lecture](https://youtu.be/D9yZEEErz38) by Evelien 
 
 
 # Genome assembly
