@@ -1,19 +1,21 @@
-# 1️⃣ ORF calling
+# Phage annotation
+For this practical session, you will need the complete genome is it was in the last step of the Day 1 tutorial, meaning 1 contig that is the complete genome, preferably in its correct orientation if it has defined ends. 
+
+## 1️⃣ ORF calling
 The first step in finding genes in genomes, is finding the Open Reading Frames (ORFs). There is currently no consensus on the definition of an ORF which can cause confusion. For the purposes of this training, an ORF is defined as a sequence of DNA in a single frame between a start codon and a stop codon. This means that each stretch of DNA can contain many different ORFs, many of which are nested within larger ORFs.  
 
-## Optional exercise
+### Optional exercise
 Take the first 50,000 bp of your phage genome and use the NCBI tool [ORFfinder](https://www.ncbi.nlm.nih.gov/orffinder/) to delineate all possible ORFs in your genome.  
 Use phage-appropriate parameters for the ORF length, genetic code and start codons.   
 What happens when you change the parameters?  
 Do the ORFs predicted here meet our definition of an ORF?
   
-# 2️⃣ Assigning the Coding Sequences (CDSs)
+## 2️⃣ Assigning the Coding Sequences (CDSs)
 A protein coding sequence is that section of the ORF delineated by a start codon and a stop codon. But for the CDS to encode actual proteins, there needs to be a bacterial ribosome-binding site (Shine Dalgarno sequence) upstream from the start codon. Look for the consensus sequence `AGGAGG`, or 4-mer or 5-mer permutations of this sequence, predicted in the majority of bacteriophages [(Krishnamurthy & Wang, 2018)](https://www.sciencedirect.com/science/article/pii/S0042682218300060).
 
-## Combining the predictions
 Most annotation tools will combine the ORF calling and CDS calling in one tool, where the software makes the decisions for you. 
 
-#### Annotation with Prokka
+### Annotation with Prokka
 We will use the annotation tool [Prokka](https://github.com/tseemann/prokka) which in our experience works well for the majority of phages in terms of finding the CDSs. 
 
 In our VMs, we have pre-installed the programme. To test if the installation went well and to display the help text, type in the terminal.  
@@ -79,28 +81,28 @@ FEATURES             Location/Qualifiers
 
 ```
 
-# 3️⃣ Manual curation of CDSs
+## 3️⃣ Manual curation of CDSs
 Here's where phage annotation truly gets tricky. No annotation tool accurately predicts all CDSs for all phages. Without doing any laboratory experiments, having a good look at your data will help find most of the "missing" CDSs. 
   
 The first step is downloading your annotated phage genome to your computer to have a look. 
 > Explanation on how to use scp can be found [in this blog post](https://linuxize.com/post/how-to-use-scp-command-to-securely-transfer-files/)
 
-### On Mac/Linux
+#### On Mac/Linux
 The easiest way is to open a new tab or window in the terminal and use scp.
 ```bash
 # use cd to navigate to the folder where you want to download your file(s).
 scp <climb-address>:<path-to-file-on-climb> .
 ```
-### On Windows
+#### On Windows
 We suggest you use the software WinScp to download files, guide documents can be found [here](https://winscp.net/eng/docs/guide_connect).
 
-## Visualisation with UGene
+### Visualisation with UGene
 I (Evelien) have started to use [UniPro UGene](https://doc.ugene.net/wiki/display/UM38/Unipro+UGENE+User+Manual) as my main visualisation and data exploration software. I am in no way affiliated with this programme, but do enjoy using it.  
   
-### Open the GenBank file
+#### Open the GenBank file
 You may want to make a project specific for this workshop. Then open the `.gbf` file created by prokka. This will automatically open 3 tracks in the UGene interface: the predicted features at the top, then a zoomed in track of the nucleotide sequence and the six translation frames with any annotations, and a list with features. 
 
-### Checking the orientation of the genome
+#### Checking the orientation of the genome
 If you haven't checked the orientation of the genome in a previous step, you can have a quick look with UGene. If there's a reference genome that has nucleotide similarity, you can use the dotplot feature. If you know what the first CDSs is and on what strand, you can also check those. Sometimes, opening the circularised genome has been an arbitrary decision taken by scientists a couple of decades ago, sometimes it's up to you. 
 
 Here, we'll use the example of T4. The [2003 publication by Miller and colleagues](https://pubmed.ncbi.nlm.nih.gov/12626685/) describes: 
@@ -121,7 +123,7 @@ If you've had to perform these actions, you will have to rerun prokka to proceed
 
 IMPORTANT: This method of reorienting the genome assumes that the assembly is otherwise correct and circular, i.e. no assembler-based repeats at the ends of the original contig and no missing sections. Use read mapping and - if necessary - PCR for verification. 
 
-### Checking the CDS annotations
+#### Checking the CDS annotations
 Take your time to scroll through the gene annotations in UGene. Verify that there aren't missing CDSs, by looking for unannotated stretches of sequence.   
 Make a note of locations where regulatory features may be present, e.g in the 5' end of a genome with defined ends, or in the intergenic region between CDSs on opposite strands.
 
@@ -131,7 +133,7 @@ The changes you may make to CDS annotations can include:
 * reducing the size of the CDS by choosing a different initiation codon
 * adding (a) small CDS(s) in an unannotated region
 
-# 4️⃣ : Functional annotations with Prokka
+## 4️⃣ : Functional annotations with Prokka
 Once the CDS starts and stops have been defined, we can have a look at the functional annotations, i.e. the /gene and /product qualifiers of the GenBank file. 
 We can get an easy overview by looking at the `.tsv` file generated by prokka. This can be opened in any type of text editor. _Be mindful when opening in Excel which is notorious for changing gene names into dates without the possibility of changing it back._   
 For phages and without using a phage-specific reference database, prokka will likely output the vast majority of CDSs as "hypothetical protein". This is the default for when no confident predictions can be made. 
@@ -147,7 +149,7 @@ Prokka also cleans up a lot of the product names. You can check the `.log` file 
 
 In general, keep the annotations simple. If you have additional information on a gene, you can use the `/note` qualifier. Check whether all products comply with what you learned during the lecture. 
   
-# 5️⃣ Adding additional functional information
+## 5️⃣ Adding additional functional information
 
 We can update the predictions manually by incorporating data from BLAST and from HMM searches. There are a couple of different ways of performing these searches:
 1. Using the BLAST interface of [NCBI](https://blast.ncbi.nlm.nih.gov/Blast.cgi). Make sure to limit your search to `viruses (taxid:10239)` or `Caudoviricetes (taxid:2731619)` for tailed phages, to reduce computational demands. The entire nucleotide or protein database can be used in cases where no homology is found, but might not yield a result. 
@@ -158,10 +160,10 @@ We can also add other information on features to the CDS annotations, such as pr
 
 All changes can be made in UGene using the `add` button or the `edit` buttons to add new qualifiers, features or change the names. 
 
-# 6️⃣ Regulatory elements
+## 6️⃣ Regulatory elements
 Regulatory elements do not have to be annotated in phage genomes for them to be deposited as complete genomes, but it is good practice to do so. 
 
-## Terminators
+### Terminators
 We will use the programme [ARNold](http://rssf.i2bc.paris-saclay.fr/toolbox/arnold/index.php) to predict stem-loop structures that could represent rho-independent terminators. All you need to do is paste the nucleotide sequence of your phage genome in the webserver and click `Run`. 
 
 The output is a simple text file with the stem-loop structure indicated in blue and red. You may want to narrow down the search results to 
@@ -191,7 +193,7 @@ Try it out for yourself. You can copy-paste the stem-loop sequence into the sear
 
 As far as we know, there are no tools looking for phage rho-dependent terminators. 
 
-## Promoters
+### Promoters
 Promoters are tricky, because there can be multiple different promoter sequence motifs within one phage, e.g. early, middle & late, or phage-specific promoters recognised by the phage RNA polymerase (if it encodes one). If the bacterial promoter sequences are well characterised, you can use these. Otherwise, a pattern recognition search upstream of each CDSs works best to find new promoters. 
   
 First, we'll need to extract the upstream sequences. We will use the script created by Andrea: [getUpstreamFromGbk](https://gist.github.com/telatin/0291a9d281dd736b6c5a38700c20168b) 
@@ -202,11 +204,11 @@ python ~/Documents/Bioinformatics/scripts/getUpstreamFromGbk.py -i prokka_T4i_rc
 Then we can use the output file to search for patterns using [MEME](https://meme-suite.org/meme/). 
 If all goes well, you will be able to find conserved ribosome binding site motifs and at least one putative promoter sequence. As with the terminators, you will now need to verify whether these promoters are logically situated given the location of the CDSs.  
 
-# 7️⃣ Tidying up your GenBank file
-## Adding source modifiers
+## 7️⃣ Tidying up your GenBank file
+### Adding source modifiers
 A very important item on your to-do list for phage genomics, should be providing the correct metadata for each genome. This can be done by providing the necessary source modifiers in your GenBank file, or at the time of submission. A detailed overview of all the possible information to use and the correct qualifiers, can be found [on the INSDC website](https://www.insdc.org/documents/feature-table#7.3).
 
-## Removing unwanted information from GenBank files
+### Removing unwanted information from GenBank files
 Prokka and other tools often add additional qualifiers to each of the features (genes, CDSs, tRNAs etc.) that are identified. There's a debate on whether that's "polluting the GenBank file" or being thorough in reporting information. We're not getting involved, as long as you don't add the additional information in the `/product` or `/gene` descriptions.   
   
 Any of the qualifiers can be edited or removed manually in either UGene or a text editor. Here, we'll show a way to systematically delete a set of qualifiers using `sed` on the command line. 
@@ -217,7 +219,7 @@ sed 's/\/inference//g' PROKKA_T4.gbk > clean.gbk
 # the \ is used to escape the / and identify it as the start of the string that is searched for
 ```
 
-# 8️⃣ Submission to INSDC
+## 8️⃣ Submission to INSDC
 
 At this point, we're suggesting you check out the guidance by NCBI in the [The GenBank Submissions Handbook](https://www.ncbi.nlm.nih.gov/books/NBK51157/). We hope to update this with more practical tips and tricks soon. 
 
