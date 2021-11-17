@@ -9,7 +9,7 @@
 
 * **Keynote**:  Andrew Kropinski
 
-* **Practical**: Annotation of a Phage genome, Evelien Adriaenssens
+* **Practical**: [Annotation of a Phage genome](Day-2%3A-Genome-Annotation-Practical), Evelien Adriaenssens
 
 ## Day 3
 
