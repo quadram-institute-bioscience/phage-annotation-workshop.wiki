@@ -200,7 +200,9 @@ python ~/Documents/Bioinformatics/scripts/getUpstreamFromGbk.py -i prokka_T4i_rc
 Then we can use the output file to search for patterns using [MEME](https://meme-suite.org/meme/). 
 If all goes well, you will be able to find conserved ribosome binding site motifs and at least one putative promoter sequence. As with the terminators, you will now need to verify whether these promoters are logically situated given the location of the CDSs.  
 
- 
+# :seven: Tidying up your GenBank file
+## Adding source modifiers
+A very important item on your to-do list for phage genomics, should be providing the correct metadata for each genome. This can be done by providing the necessary source modifiers in your GenBank file, or at the time of submission.  
 
 
 
