@@ -22,3 +22,29 @@ The output will be saved in a new directory we specify via `-o`.
 
 ## The output files
 
+```bash
+ls -l T4-hybrid/
+total 1164
+-rw-rw-r-- 1 ubuntu ubuntu 166770 Nov 18 11:27 001_best_spades_graph.gfa
+-rw-rw-r-- 1 ubuntu ubuntu 166069 Nov 18 11:27 002_overlaps_removed.gfa
+-rw-rw-r-- 1 ubuntu ubuntu 166051 Nov 18 11:27 003_bridges_applied.gfa
+-rw-rw-r-- 1 ubuntu ubuntu 165862 Nov 18 11:27 004_final_clean.gfa
+-rw-rw-r-- 1 ubuntu ubuntu 165862 Nov 18 11:30 005_polished.gfa
+-rw-rw-r-- 1 ubuntu ubuntu 168235 Nov 18 11:30 assembly.fasta
+-rw-rw-r-- 1 ubuntu ubuntu 165862 Nov 18 11:30 assembly.gfa
+-rw-rw-r-- 1 ubuntu ubuntu  11567 Nov 18 11:30 unicycler.lo
+```
+
+### Did we get a single contig?
+
+Let's check
+
+```bash
+seqfu stats -n -b T4-hybrid/assembly.fasta 
+┌──────────┬──────┬──────────┬──────────┬────────┬────────┬────────┬────────────┬────────┬────────┐
+│ File     │ #Seq │ Total bp │ Avg      │ N50    │ N75    │ N90    │ auN        │ Min    │ Max    │
+├──────────┼──────┼──────────┼──────────┼────────┼────────┼────────┼────────────┼────────┼────────┤
+│ assembly │ 1    │ 165823   │ 165823.0 │ 165823 │ 165823 │ 165823 │ 165823.000 │ 165823 │ 165823 │
+└──────────┴──────┴──────────┴──────────┴────────┴────────┴────────┴────────────┴────────┴────────┘
+```
+
