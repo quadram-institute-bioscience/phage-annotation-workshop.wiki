@@ -229,12 +229,11 @@ A very important item on your to-do list for phage genomics, should be providing
 ### Removing unwanted information from GenBank files
 Prokka and other tools often add additional qualifiers to each of the features (genes, CDSs, tRNAs etc.) that are identified. There's a debate on whether that's "polluting the GenBank file" or being thorough in reporting information. We're not getting involved, as long as you don't add the additional information in the `/product` or `/gene` descriptions.   
   
-Any of the qualifiers can be edited or removed manually in either UGene or a text editor. Here, we'll show a way to systematically delete a set of qualifiers using `sed` on the command line. 
+Any of the qualifiers can be edited or removed manually in either UGene or a text editor. Here, we'll show a way to systematically delete a set of qualifiers using `grep` on the command line. 
 
 ```bash
 # we want to get rid of all the lines starting with /inference
-sed 's/\/inference//g' PROKKA_T4.gbk > clean.gbk
-# the \ is used to escape the / and identify it as the start of the string that is searched for
+grep -v "/inference" PROKKA_T4.gbk > clean.gbk
 ```
 
 ## 8️⃣ Submission to INSDC
