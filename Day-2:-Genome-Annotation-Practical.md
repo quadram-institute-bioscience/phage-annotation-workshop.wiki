@@ -85,18 +85,24 @@ FEATURES             Location/Qualifiers
 
 ## 3️⃣ Visualisation of annotation and manual curation
 Here's where phage annotation truly gets tricky. No annotation tool accurately predicts all CDSs for all phages. Without doing any laboratory experiments, having a good look at your data will help find most of the "missing" CDSs. 
+
+#### File transfers
   
 The first step is downloading your annotated phage genome to your computer to have a look. 
 > Explanation on how to use scp can be found [in this blog post](https://linuxize.com/post/how-to-use-scp-command-to-securely-transfer-files/)
 
-#### On Mac/Linux
+##### Scp Mac/Linux
 The easiest way is to open a new tab or window in the terminal and use scp.
 ```bash
 # use cd to navigate to the folder where you want to download your file(s).
 scp <climb-address>:<path-to-file-on-climb> .
 ```
-#### On Windows
+##### On Windows
 We suggest you use the software WinScp to download files, guide documents can be found [here](https://winscp.net/eng/docs/guide_connect).
+
+##### Cyberduck
+🎥 [youtube tutorial by Andrea](https://www.youtube.com/watch?v=BDspVymrruI&ab_channel=AndreaTelatin)
+
 
 ### Visualisation with UGene
 I (Evelien) have started to use [UniPro UGene](https://doc.ugene.net/wiki/display/UM38/Unipro+UGENE+User+Manual) as my main visualisation and data exploration software. I am in no way affiliated with this programme, but do enjoy using it.  
