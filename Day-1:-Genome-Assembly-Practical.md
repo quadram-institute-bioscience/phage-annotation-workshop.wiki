@@ -229,14 +229,20 @@ the assembly to evaluate the phage genome structure.
 ```bash
 PhageTerm -f /data/reads/illumina/T7_R1.fastq.gz \
    -p  /data/reads/illumina/T7_R2.fastq.gz \
-   -r ~/phage/assemblies/skesa/T7.fasta \
+   -r ~/assembly/T7.fasta \
    -c 4 -n T7
 
 PhageTerm -f /data/reads/illumina/T4_R1.fastq.gz \
    -p  /data/reads/illumina/T4_R2.fastq.gz \
-   -r ~/phage/assemblies/skesa/T4.fasta \
+   -r  ~/assembly/T4.fasta \
    -c 4 -n T4
 ```
+
+Where the parameters are:
+
+* The forward (`-f`) and reverse (`-p`) Illumina raw reads
+* The final assembly (`-r`)
+* And optionally a name for the output files (`-n`) and the number of processing cores (`-c`)
 
 :mag:  You can check the results from [our server page](http://phage.seq.space/phageterm).
 
