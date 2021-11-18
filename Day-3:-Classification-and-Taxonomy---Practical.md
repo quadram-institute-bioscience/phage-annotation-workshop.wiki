@@ -48,6 +48,25 @@ cat T7_restart.fasta T7-likes.fasta > T7_viridic.fasta
 When running VIRIDIC, create a project first, this will check the validity of the uploaded fasta file. Then click run. 
 
 ### VIRIDIC output
-We have pre-run the T7 genome with some selected genomes from NCBI Virus as an example to investigate. 
+We have pre-run the T7 genome with some selected genomes from NCBI Virus as an example to investigate available from our [repository of day 3](https://github.com/quadram-institute-bioscience/phage-annotation-workshop/tree/main/day_3).
+
+:question: Can you clearly see the species and genus boundaries?
+
+## :three: Building a marker gene tree
+
+### Collecting conserved genes with NCBI Virus
+The same way we looked for genomic relatives, we can do a search for particular sets of conserved proteins and download them quite easily. 
+
+#### Search by name
+Using the example of T7, we've seen that it belongs to the genus _Teseptimavirus_. Now we can do a search for Teseptimavirus and `Refine search` the Protein tab for "DNA polymerase". We can now easily download all DNA polymerases. 
+
+#### Search by sequence
+Use the annotated genome to copy a marker gene sequence. The choice of sequence will depend on your phage. Use the [ICTV Taxonomy history](https://talk.ictvonline.org/taxonomy/) to look for taxonomy proposals and the marker genes used, use the [ICTV Reports](https://talk.ictvonline.org/ictv-reports/ictv_online_report/) or published manuscripts to determine what is the most appropriate marker gene. When in doubt, use the terminase large subunit, major capsid protein, or polymerase genes. 
+
+Use the protein sequence search function, refine your search to a manageable number of protein sequences (<50) with appropriate outliers and download. 
+
+## Multiple sequence alignment
+  
+ 
 
 
