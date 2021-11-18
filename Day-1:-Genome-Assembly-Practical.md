@@ -263,5 +263,5 @@ seqfu rotate -i <coordinate> T7.fasta > T7_restart.fasta
 
 ## :star: One more thing...
 
-* [Hybrid assembly](Extra: hybrid assembly)
-* [Mysterious long reads](Extra: what about that long read)
+* [Hybrid assembly](Extra-hybrid-assembly)
+* [Mysterious long reads](Extra-what-about-that-long-read)
