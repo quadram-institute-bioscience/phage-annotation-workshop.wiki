@@ -1,6 +1,6 @@
 # Phage classification and taxonomy
 
-## 1️⃣ Finding the closest relatives for your phage
+## :one: Finding the closest relatives for your phage
 
 ### Using NCBI Virus sequence searches
 When you only have a few genomes, and you are most comfortable with web-based searches, we can recommend [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/vssi/#/). 
@@ -34,5 +34,20 @@ If your BLAST searches yield little results, you can alternatively submit your g
 :bulb: VipTree has a lot of features that you can explore on your own time. 
 
 ## :two: Assessment of the intergenomic distances
+As discussed in the theory session, at the species and genus level, we use intergenomic distance or nucleic acid identities to delineate species and genus ranks. 
+For the purpose of this workshop, we will run [VIRIDIC](https://rhea.icbm.uni-oldenburg.de/VIRIDIC/) developed by Cristina Moraru. 
+
+If you want to assess whether your phage falls within the boundaries of existing species and genera, you will need to provide these when running VIRIDIC. Hopefully, your selection from the previous step will be sufficient. 
+
+❗ Don't forget to add your own genome to the file when submitting. This can be done manually by copy-pasting into the fasta file with the relatives or by using the `cat` command to join the two files. 
+  
+```bash
+cat T7_restart.fasta T7-likes.fasta > T7_viridic.fasta
+````
+
+When running VIRIDIC, create a project first, this will check the validity of the uploaded fasta file. Then click run. 
+
+### VIRIDIC output
+We have pre-run the T7 genome with some selected genomes from NCBI Virus as an example to investigate. 
 
 
