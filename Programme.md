@@ -1,6 +1,6 @@
 ## Day 1
 
-* **Keynote**: Phage genomics and diversity, Evelien Adriaenssens
+* **Keynote**: [Phage genomics and diversity](Day-1%3A-Genome-Assembly-Theory), Evelien Adriaenssens
 
 * **Practical**: [_De novo_ assembly of short reads](Day-1%3A-Genome-Assembly-Practical), Andrea Telatin
 
