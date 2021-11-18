@@ -58,3 +58,9 @@ The output also shows a "[dot plot](https://en.wikipedia.org/wiki/Dot_plot_(bioi
 ![Blast dot plot](https://raw.githubusercontent.com/quadram-institute-bioscience/phage-annotation-workshop/main/notes/blast.png)
 
 Apparently we have the whole phages from the beginning of the read, and then we have fragments of the phage in reverse direction. Something funny happened in that nanopore.
+
+## Ligation library
+
+The Nanopore library was prepared with the "ligation" kit, and this phenomenon was already reported with LSK-109 ligation kit:
+
+[community.nanoporetech.com/posts/lsk-109-inverted-repeats](https://community.nanoporetech.com/posts/lsk-109-inverted-repeats).
