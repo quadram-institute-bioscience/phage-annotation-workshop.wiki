@@ -48,3 +48,10 @@ seqfu stats -n -b T4-hybrid/assembly.fasta
 └──────────┴──────┴──────────┴──────────┴────────┴────────┴────────┴────────────┴────────┴────────┘
 ```
 
+### Are they similar?
+
+We can paste the two assemblies in Blast using the "Blast two sequences" options
+
+![Bl2seq](https://raw.githubusercontent.com/quadram-institute-bioscience/phage-annotation-workshop/main/notes/twoseq.png)
+
+And yes, the result is a perfect match (except the starting point, of course).
