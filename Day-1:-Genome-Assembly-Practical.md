@@ -249,3 +249,14 @@ The report on phage T7 is more interesting, as it detected a high coverage regio
 ![PhageTerm T7](https://github.com/quadram-institute-bioscience/phage-annotation-workshop/blob/main/notes/t7term.png?raw=true)
 
 :book: We have a stand-alone tutorial on [PhageTerm](PhageTerm-installation-notes)
+
+## :seven: Reorienting the genome based on PhageTerm
+You can use `seqfu` to reverse complement, restart or both. 
+
+```bash
+# to make the reverse complement, if it is necessary
+seqfu rc T7.fasta > T7_rc.fasta
+
+# to change the start
+seqfu rotate -i <coordinate> T7.fasta > T7_restart.fasta
+```
