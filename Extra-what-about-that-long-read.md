@@ -48,7 +48,12 @@ The output then is filtered to only print the headers and not the sequences. The
 There are 3 40kb sequences. They are likely the phage with some homopolymer errors.
 Let's extract the first sequence with a higher threshold and save it to a file.
 
-We can then use "Blast" to compare the sequence with the rotated assembly we produced yesterday.
+We can then use "Blast" to compare the sequence with the rotated assembly we produced yesterday, using the "Blast two sequences" option:
+We can paste the two assemblies in Blast using the "Blast two sequences" options
+
+![Bl2seq](https://raw.githubusercontent.com/quadram-institute-bioscience/phage-annotation-workshop/main/notes/twoseq.png)
+
+The output also shows a "[dot plot](https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics))"
 
 ![Blast dot plot](https://raw.githubusercontent.com/quadram-institute-bioscience/phage-annotation-workshop/main/notes/blast.png)
 
