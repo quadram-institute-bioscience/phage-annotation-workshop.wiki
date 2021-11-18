@@ -114,10 +114,10 @@ Looking at TABLE 1 of that publication, we can see that _rIIB_ is encoded on the
 Now, we have to find the _rIIB_ gene, make sure that it in the reverse position (from right to left), find the start codon, take one base upstream and reopen the genome at that position. Once the correct coordinate is found, the genome can be reoriented using the `seqfu` suite of tools. 
 
 ```bash
-# first I made the reverse complement
+# first I make the reverse complement, if it is necessary
 seqfu rc T4.fasta > T4_rc.fasta
 
-# then I am using the coordinate of the start codon to restart
+# then I am using the coordinate determined earlier to restart
 seqfu rotate -i <integer> T4_rc.fasta > T4_rcr.fasta
 ```
 If you've had to perform these actions, you will have to rerun prokka to proceed to the next step. 
