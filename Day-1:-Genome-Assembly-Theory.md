@@ -1,6 +1,7 @@
 # Lecture on Phage genomic diversity, sequencing and assembly
 
 🎥 [YouTube video of live lecture](https://youtu.be/D9yZEEErz38) by Evelien 
+
 :movie_camera: [YouTube video of Command Line theory](https://www.youtube.com/watch?v=SIMKZF2oNnU) by Andrea
 
 # Genome assembly
