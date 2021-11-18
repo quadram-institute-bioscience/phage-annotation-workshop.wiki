@@ -264,7 +264,7 @@ You can use `seqfu` to reverse complement, restart or both.
 seqfu rc T7.fasta > T7_rc.fasta
 
 # to change the start
-seqfu rotate -i <coordinate> T7.fasta > T7_restart.fasta
+seqfu rotate -i {coordinate_of_new_start} T7.fasta > T7_restart.fasta
 ```
 
 ## :star: One more thing...
