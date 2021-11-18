@@ -25,7 +25,8 @@ seqfu cat --min-len 40000 /data/reads/ont/T7-ONT.fastq.gz  | seqfu count
 The output is just 5, it's a reasonable number so we can check the exact length of each with asking SeqFu to add the length to the name, rename the reads to make the output easier to read and then "selecting" the headers with grep.
 
 ```bash
-seqfu cat --min-len 40000 --prefix seq --add-len --fasta --strip-name --strip-comment /data/reads/ont/T7-ONT.fastq.gz  | grep ">"
+seqfu cat --min-len 40000 --prefix seq --add-len \
+   --fasta --strip-name --strip-comment /data/reads/ont/T7-ONT.fastq.gz  | grep ">"
 ```
 
 Here we ask seqfu to:
