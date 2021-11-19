@@ -275,3 +275,4 @@ seqfu rotate -i {coordinate_of_new_start} T7.fasta > T7_restart.fasta
 
 * [Hybrid assembly](Extra-hybrid-assembly)
 * [Mysterious long reads](Extra-what-about-that-long-read)
+* [Alignment and coverage](Extra-alignment-and-coverage)
