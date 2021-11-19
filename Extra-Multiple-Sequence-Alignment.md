@@ -1,8 +1,6 @@
 # Try to perform a small MSA
 
-Multiple sequence alignment (
-[more here](https://en.wikipedia.org/wiki/Multiple_sequence_alignment) and a review
-[here](https://downloads.hindawi.com/archive/2013/615630.pdf))
+Multiple sequence alignment ([more here](https://en.wikipedia.org/wiki/Multiple_sequence_alignment))
 leads to the identification of the homologous regions in a set of sequences, and to
 the "edit paths" from one sequence to another.
 
@@ -20,3 +18,7 @@ GGCAGTCGATC-GTAGCAGCTGACGTAGCAG--GAAGCT
 
 ## The tools
 
+There are different options for MSA, and the ideal choice might depend on
+the nature of the dataset (sequence size, dataset size, nucleotide or
+protein...) and a good summary of the available options is in this review
+[here](https://downloads.hindawi.com/archive/2013/615630.pdf)
