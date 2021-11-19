@@ -13,6 +13,6 @@
 
 ## Day 3
 
-* **Keynote**: Classification of Phages, Evelien Adriaenssens
+* **Keynote**: [Classification of Phages](Day-3%3A-Classification-and-Taxonomy---Theory), Evelien Adriaenssens
 
 * **Practical**: Multiple Sequence Alignment, Tree generation IQTree, Evelien and Andrea
