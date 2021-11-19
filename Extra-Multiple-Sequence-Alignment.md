@@ -4,6 +4,23 @@ Multiple sequence alignment ([more here](https://en.wikipedia.org/wiki/Multiple_
 leads to the identification of the homologous regions in a set of sequences, and to
 the "edit paths" from one sequence to another.
 
+
+
+## The tools
+
+There are different options for MSA, and the ideal choice might depend on
+the nature of the dataset (sequence size, dataset size, nucleotide or
+protein...) and a good summary of the available options is in this review
+[here](https://downloads.hindawi.com/archive/2013/615630.pdf)
+
+During the workshop we will use:
+
+* [MAFFT](https://mafft.cbrc.jp/alignment/software/) for MSA
+* [IQTree](http://www.iqtree.org/) for tree reconstruction
+
+
+## The file formats: MSA
+
 A common output format is "FASTA with gaps":
 
 ```text
@@ -14,11 +31,3 @@ GGCAGTCGATC-GTAGCAGCTGACGTAGCAG--GAAGCT
 >seq3
 --CAGTCGATCGGTAGCAGCTGACGTAGCAG--CTAGC-
 ```
-
-
-## The tools
-
-There are different options for MSA, and the ideal choice might depend on
-the nature of the dataset (sequence size, dataset size, nucleotide or
-protein...) and a good summary of the available options is in this review
-[here](https://downloads.hindawi.com/archive/2013/615630.pdf)
