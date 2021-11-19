@@ -24,30 +24,47 @@ Once you have selected a subset of sequences, you can use the `Align` and `Build
 
 
 ### Using NCBI Virus taxonomy information
-If you have done the investigation of your genome in the previous step, you may have already found information on closest relatives from the prokka information. You can also use the NCBI virus interface to search for a specific taxon. 
 
-For example, the search for `Tequatrovirus` gives 1497 nucleotide sequences, of which 251 are flagged as complete and 83 RefSeq records. 
+If you have done the investigation of your genome in the previous step,
+you may have already found information on closest relatives from the Prokka information.
+You can also use the NCBI virus interface to search for a specific taxon. 
+
+For example, the search for `Tequatrovirus` gives 1497 nucleotide sequences, 
+of which 251 are flagged as complete and 83 RefSeq records. 
 
 ### Using VipTree to find closest relatives
-If your BLAST searches yield little results, you can alternatively submit your genome to the [VipTree server](https://www.genome.jp/viptree/upload) which will compare the translated genome with the reference genomes in its database and add it to the tree. 
+
+If your BLAST searches yield little results, you can alternatively submit your genome to the 
+[VipTree server](https://www.genome.jp/viptree/upload) which will compare the
+translated genome with the reference genomes in its database and add it to the tree. 
 
 :bulb: VipTree has a lot of features that you can explore on your own time. 
 
 ## :two: Assessment of the intergenomic distances
-As discussed in the theory session, at the species and genus level, we use intergenomic distance or nucleic acid identities to delineate species and genus ranks. 
-For the purpose of this workshop, we will run [VIRIDIC](https://rhea.icbm.uni-oldenburg.de/VIRIDIC/) developed by Cristina Moraru. 
 
-If you want to assess whether your phage falls within the boundaries of existing species and genera, you will need to provide these when running VIRIDIC. Hopefully, your selection from the previous step will be sufficient. 
+As discussed in the theory session, at the species and genus level,
+we use intergenomic distance or nucleic acid identities to delineate
+species and genus ranks. 
+For the purpose of this workshop, we will run 
+[VIRIDIC](https://rhea.icbm.uni-oldenburg.de/VIRIDIC/) developed by Cristina Moraru. 
 
-❗ Don't forget to add your own genome to the file when submitting. This can be done manually by copy-pasting into the fasta file with the relatives or by using the `cat` command to join the two files. 
+If you want to assess whether your phage falls within the boundaries of
+existing species and genera, you will need to provide these when running VIRIDIC.
+Hopefully, your selection from the previous step will be sufficient. 
+
+❗ Don't forget to add your own genome to the file when submitting.
+This can be done manually by copy-pasting into the fasta file with
+the relatives or by using the `cat` command to join the two files. 
   
 ```bash
 cat T7_restart.fasta T7-likes.fasta > T7_viridic.fasta
 ````
 
-When running VIRIDIC, create a project first, this will check the validity of the uploaded fasta file. Then click run. 
+When running VIRIDIC, create a project first, this will check the
+validity of the uploaded FASTA file. Then click run. 
 
 ### VIRIDIC output
+
 We have pre-run the T7 genome with some selected genomes from NCBI Virus as an example to investigate available from our [repository of day 3](https://github.com/quadram-institute-bioscience/phage-annotation-workshop/tree/main/day_3).
 
 :question: Can you clearly see the species and genus boundaries?
@@ -55,7 +72,7 @@ We have pre-run the T7 genome with some selected genomes from NCBI Virus as an e
 ## :three: A new environment for the taxonomer
 
 You are now familiar with _conda environments_ and how to create them.
-For this last day of workshop, we prepared a new environment file with
+For this last day of the workshop, we prepared a new environment file with
 the tools for multiple sequence alignment and tree generation.
 
 Today we'll use this repository as the source of the environment file.
@@ -68,7 +85,8 @@ you did so, and you can check this by:
 ```bash
 cd ~/phage-annotation-workshop
 ```
-If you dont find it:
+
+If you don't find it:
 
 ```bash
 # Go to your home directory first
@@ -83,18 +101,22 @@ When you clone a repository you can retrieve the latest updates by entering the 
 and invoking _git pull_:
 
 ```bash
+# Enter the repository directory
 cd ~/phage-annotation-workshop
+
+# Ask git to download changed files
 git pull
 ```
 
 3) **Create the environment**
 
-Similarly with what we did on Day 1, we can use the newly added environment
+Similarly to what we did on Day 1,
+we can use the newly added environment
 file to create the new environment:
 
 
 ```bash
-# You will have now a taxon.yaml file to use as recipe for a "taxon" environment
+# You will have now a taxon.yaml file to use as a recipe for a "taxon" environment
 mamba env create -n taxon --file ~/phage-annotation-workshop/scripts/taxon.yaml
 
 # Remember to activate it!
@@ -105,17 +127,21 @@ conda activate taxon
 ## :four: Building a marker gene tree
 
 ### Collecting conserved genes with NCBI Virus
+
 The same way we looked for genomic relatives, we can do a search for particular sets of conserved proteins and download them quite easily. 
 
 #### Search by name
+
 Using the example of T7, we've seen that it belongs to the genus _Teseptimavirus_. Now we can do a search for Teseptimavirus and `Refine search` the Protein tab for "DNA polymerase". We can now easily download all DNA polymerases. 
 
 #### Search by sequence
+
 Use the annotated genome to copy a marker gene sequence. The choice of sequence will depend on your phage. Use the [ICTV Taxonomy history](https://talk.ictvonline.org/taxonomy/) to look for taxonomy proposals and the marker genes used, use the [ICTV Reports](https://talk.ictvonline.org/ictv-reports/ictv_online_report/) or published manuscripts to determine what is the most appropriate marker gene. When in doubt, use the terminase large subunit, major capsid protein, or polymerase genes. 
 
 Use the protein sequence search function, refine your search to a manageable number of protein sequences (<50) with appropriate outliers and download. 
  
 ### Multiple sequence alignment
+
 The first step in building a phylogenetic tree is doing a multiple sequence alignment. There are many great tools out there that produce equivalent results. Today we will use MAFFT [version 7](https://doi.org/10.1093/molbev/mst010) on the VM.
 
 First, log in to your VM as during the previous days. 
@@ -125,6 +151,7 @@ We have created a convenient conda environment with the tools you will use
 mamba env create -n taxon --file /data/tools/taxon.yaml
 conda activate taxon
 ````
+
 We can now run MAFFT
 
 ```bash
@@ -132,14 +159,17 @@ We can now run MAFFT
 mafft
 
 # unsure about which settings to use
-mafft  --auto in > out
+mafft  --auto {input_file} > {output_file}
 ```
+
 :bulb: I (Evelien) always like to name my output files so that I can remember what I did. So if I start with `T4_terL.fasta` then I will name the output file something like `mafft_T4_terL`. 
 
 ### Checking the MSA
+
 There are a couple of ways to visualise MSAs. We can have a quick look on the command-line with `less`. We can also open the file in UGene to have a closer look and see whether there are any issues with the selection of proteins we have made. In UGene, we can delete sequences if necessary, or use this information to update the original file and redo the alignments. 
 
 ### Trimming the alignment
+
 We will use the tool [TrimAl](http://trimal.cgenomics.org/use_of_the_command_line_trimal_v1.2) to perform a quick automatic trimming of the MSA, using the setting `gappyout`. There are many other possible settings and we refer you to the manual if you want to know more.  
 
 ```bash
@@ -161,17 +191,20 @@ iqtree -s mafft_gappyout_terL_T4 \
 -alrt 1000 \
 -T auto
 ```
+
 Let's break down this command:
-* -s: input MSA
-* -m MFP: this step asks iqtree to perform a step to find the best [substitution model](https://en.wikipedia.org/wiki/Substitution_model) for your dataset and subsequently use that model to build the phylogenetic tree 
-* -B 1000: run 1000 ultrafast bootstraps to assess branch support
-* -alrt 1000: perform the approximate likelihood ratio test to assess branch support
-* -T auto: let the system decide how many threads to use
+
+* `-s`: input MSA
+* `-m MFP`: this step asks iqtree to perform a step to find the best [substitution model](https://en.wikipedia.org/wiki/Substitution_model) for your dataset and subsequently use that model to build the phylogenetic tree 
+* `-B 1000`: run 1000 ultrafast bootstraps to assess branch support
+* `-alrt 1000`: perform the approximate likelihood ratio test to assess branch support
+* `-T auto`: let the system decide how many threads to use
 
 If all went well, you should have been able to follow the progress of the software and at the end have a number of new files, including the tree file. We suggest to check the `.iqtree` file first, because this shows you the entire process of the software to come to the final trees. 
 You can now open the tree (.contree) file in your favourite phylogenetic tree editor. 
   
 ## :five: One-click trees with Phylogeny.fr
+
 If you don't have many sequences, and you want to have a quick look on a webserver on what the phylogenetic tree of a set of sequences looks like, we can recommend [Phylogeny.fr One Click Mode](http://www.phylogeny.fr/simple_phylogeny.cgi). In the One Click Mode, all decisions about multiple sequence alignment, curation of the alignment and tree building algorithm have been mode for you. You supply it with a `.fasta` formatted file of the sequences (nucleotide or amino acid) that you want aligned and it will spit out a tree. 
 
 * Alignment: MUSCLE
