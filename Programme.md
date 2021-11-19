@@ -15,4 +15,4 @@
 
 * **Keynote**: [Classification of Phages](Day-3%3A-Classification-and-Taxonomy---Theory), Evelien Adriaenssens
 
-* **Practical**: Multiple Sequence Alignment, Tree generation IQTree, Evelien and Andrea
+* **Practical**: [Multiple Sequence Alignment, Tree generation IQTree](Day-3%3A-Classification-and-Taxonomy---Practical), Evelien and Andrea
