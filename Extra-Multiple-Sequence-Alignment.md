@@ -54,6 +54,19 @@ The [newick format](https://en.wikipedia.org/wiki/Newick_format) is the last exa
 of a simple text file format of the workshop, and describes the topology and the attributes of a 
 dendrogram.
 
+It is based on parentheses to group closer nodes like: `(A,B,(C,D)E)F;`
+
+```text
+ /---------------+ A
+ |                  
+=+-F-------------+ B
+ |                  
+ |       /-------+ C
+ \-------+ E        
+         \-------+ D
+                    
+```
+
 ## MAFFT
 
 ```bash
