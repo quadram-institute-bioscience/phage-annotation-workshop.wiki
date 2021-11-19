@@ -106,7 +106,7 @@ to inspect the uncovered regions.
 # Remember to use the BAM file generated against the reference, not the assembly!
 
 bamtocov aln/T4-ref.bam | grep -w 0 > empty.bed
-```bash
+```
 
 From IGV load the reference genome (from "Genomes") and then some tracks (the BAM, the BED and optionally the annotation file) 
 from "File".
