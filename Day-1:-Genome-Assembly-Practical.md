@@ -158,6 +158,10 @@ seqfu stats -n /data/reads/ont/*.fastq.gz
 
 ### Quality profiles
 
+The quality profile of reads can be also source of some information.
+There are several aspects that can be considered but an easy start is to 
+check the average [reads quality scores](https://en.wikipedia.org/wiki/Phred_quality_score).
+
 A well-known package to profile the quality scores of FASTQ datasets is
 [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
 
