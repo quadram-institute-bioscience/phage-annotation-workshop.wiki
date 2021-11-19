@@ -168,10 +168,8 @@ Let's break down this command:
 * -alrt 1000: perform the approximate likelihood ratio test to assess branch support
 * -T auto: let the system decide how many threads to use
 
-If all went well, you should have been able to follow the progress of the software and at the end have a number of new files, including the tree file. 
-
- 
-
+If all went well, you should have been able to follow the progress of the software and at the end have a number of new files, including the tree file. We suggest to check the `.iqtree` file first, because this shows you the entire process of the software to come to the final trees. 
+You can now open the tree (.contree) file in your favourite phylogenetic tree editor. 
   
 ## :five: One-click trees with Phylogeny.fr
 If you don't have many sequences, and you want to have a quick look on a webserver on what the phylogenetic tree of a set of sequences looks like, we can recommend [Phylogeny.fr One Click Mode](http://www.phylogeny.fr/simple_phylogeny.cgi). In the One Click Mode, all decisions about multiple sequence alignment, curation of the alignment and tree building algorithm have been mode for you. You supply it with a `.fasta` formatted file of the sequences (nucleotide or amino acid) that you want aligned and it will spit out a tree. 
