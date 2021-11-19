@@ -46,6 +46,42 @@ Chimp     AAACCCTTGC CGTTACGCTT AAACCGAGGC CGGGACACTC AT
 Gorilla   AAACCCTTGC CGGTACGCTT AAACCATTGC CGGTACGCTT AA
 ```
 
-## Formats for the tree
+## MAFFT
 
-The [Newick format](https://en.wikipedia.org/wiki/Newick_format) is another simple text format, but to store trees!
+## FastTree
+
+```text
+nw_display poly.msa.treefile
+
+ /-------------------------------------------------------------------------------------------------------+ DENOBDJG 00531
+ |                                                                                                                       
+ / DENOBDJG 02989                                                                                                        
+ + 0/47                                                                                                                  
+=\ DENOBDJG 01754                                                                                                        
+ |                                                                                                                       
+ |         /+ DENOBDJG 00191                                                                                             
+ \---------+ 94/98                                                                                                       
+           \ DENOBDJG 00144                                                                                              
+                                                                                                                         
+ |----------------------|-----------------------|----------------------|----------------------|-----------               
+ 0                   0.02                    0.04                   0.06                   0.08                          
+ substitutions/site                                                                                                      
+                                                                                                                         
+
+nw_display poly.fasttree 
+
+ /-+ DENOBDJG 00191                                                                                                      
+ |                                                                                                                       
+ + DENOBDJG 00144                                                                                                        
+=+                                                                                                                       
+ |           /-------------------------------------------------------------------------------------------+ DENOBDJG 00531
+ |           |                                                                                                           
+ \-----------+ 0.975NOBDJG 02989                                                                                         
+             \--+                                                                                                        
+                \ DENOBDJG 01754                                                                                         
+                                                                                                                         
+ |------------------|------------------|-----------------|------------------|------------------|----------               
+ 0               0.01               0.02              0.03               0.04               0.05                         
+ substitutions/site  
+
+```
