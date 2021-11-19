@@ -48,10 +48,16 @@ Gorilla   AAACCCTTGC CGGTACGCTT AAACCATTGC CGGTACGCTT AA
 
 ## MAFFT
 
-## FastTree
+
+## Trees
+
+We can print trees even from the terminal (well, not ideal maybe)
+
+```bash
+nw_display poly.msa.treefile
+```
 
 ```text
-nw_display poly.msa.treefile
 
  /-------------------------------------------------------------------------------------------------------+ DENOBDJG 00531
  |                                                                                                                       
@@ -66,22 +72,14 @@ nw_display poly.msa.treefile
  |----------------------|-----------------------|----------------------|----------------------|-----------               
  0                   0.02                    0.04                   0.06                   0.08                          
  substitutions/site                                                                                                      
-                                                                                                                         
+                                                                                                                        
+```
 
-nw_display poly.fasttree 
+Newick utils can be used also to convert a Newick file to SVG:
 
- /-+ DENOBDJG 00191                                                                                                      
- |                                                                                                                       
- + DENOBDJG 00144                                                                                                        
-=+                                                                                                                       
- |           /-------------------------------------------------------------------------------------------+ DENOBDJG 00531
- |           |                                                                                                           
- \-----------+ 0.975NOBDJG 02989                                                                                         
-             \--+                                                                                                        
-                \ DENOBDJG 01754                                                                                         
-                                                                                                                         
- |------------------|------------------|-----------------|------------------|------------------|----------               
- 0               0.01               0.02              0.03               0.04               0.05                         
- substitutions/site  
+```bash
+nw_display -s poly.msa.treefile > poly.tree.svg
 
+# In most Unix system is possible to have InkScape working from the command line and...
+inkscape -f poly.tree.svg -A poly.pdf
 ```
