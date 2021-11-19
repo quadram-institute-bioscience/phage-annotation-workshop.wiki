@@ -1,4 +1,4 @@
-# Try to perform a small MSA
+# Try to perform a small MSA and Tree
 
 Multiple sequence alignment ([more here](https://en.wikipedia.org/wiki/Multiple_sequence_alignment))
 leads to the identification of the homologous regions in a set of sequences, and to
@@ -19,7 +19,9 @@ During the workshop we will use:
 * [IQTree](http://www.iqtree.org/) for tree reconstruction
 
 
-## The file formats: MSA
+## The file formats
+
+### MSA
 
 A common output format is "FASTA with gaps":
 
@@ -46,10 +48,31 @@ Chimp     AAACCCTTGC CGTTACGCTT AAACCGAGGC CGGGACACTC AT
 Gorilla   AAACCCTTGC CGGTACGCTT AAACCATTGC CGGTACGCTT AA
 ```
 
+### Trees
+
+The [newick format](https://en.wikipedia.org/wiki/Newick_format) is the last example
+of a simple text file format of the workshop, and describes the topology and the attributes of a 
+dendrogram.
+
 ## MAFFT
 
+```bash
+mkdir msa_test
 
-## Trees
+mafft ~/phage-annotation-workshop/day_3/msa/polymerases.faa > msa_test/polymerases.msa
+```
+
+:bulb: try visualising the output file with `less -S` to see the gaps!
+
+## The tree
+
+IQtree can be used as described in the practical of Day 3:
+
+```bash
+iqtree -m MFP -B 1000 -alrt 1000 -s msa_test/polymerases.msa --prefix msa_test/iq
+```
+
+## Newick format from the command line
 
 We can print trees even from the terminal (well, not ideal maybe)
 
