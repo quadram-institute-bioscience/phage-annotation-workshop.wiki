@@ -1,6 +1,8 @@
 # Phage annotation
 For this practical session, you will need the complete genome is it was in the last step of the Day 1 tutorial, meaning 1 contig that is the complete genome, preferably in its correct orientation if it has defined ends. 
 
+🎥 [YouTube screencast](https://youtu.be/EfafC4_bVKM)
+
 ## 1️⃣ ORF calling
 The first step in finding genes in genomes, is finding the Open Reading Frames (ORFs). There is currently no consensus on the definition of an ORF which can cause confusion. For the purposes of this training, an ORF is defined as a sequence of DNA in a single frame between a start codon and a stop codon. This means that each stretch of DNA can contain many different ORFs, many of which are nested within larger ORFs.  
 
