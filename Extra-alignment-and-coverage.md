@@ -57,3 +57,30 @@ In IGV from "Genome" select "Load genome..." and select the FASTA file, and then
 "File" select "Load from file..." and select the BAM file:
 
 ![IGV](https://raw.githubusercontent.com/quadram-institute-bioscience/phage-annotation-workshop/main/notes/t4-self.png)
+
+As you can see you will see each read as a gray bar, with colored stripes to highlight mismatches.
+IGV will automatically generate a _coverage track_ in gray.
+
+## Extracting coverage intervals
+
+We can use [bamToCov](https://telatin.github.io/bamtocov/) to convert a BAM file in a 
+coverage BED file. I will use "head" to have a sneak peek at the output:
+
+```bash
+bamtocov aln/T4.bam | head
+```
+
+The output is in the format _chromosome name_, _start_, _end_, _coverage_:
+
+```text
+1	0	2	193
+1	2	3	203
+1	3	4	206
+1	4	5	207
+1	5	6	210
+1	6	7	213
+1	7	8	234
+1	8	9	247
+1	9	11	249
+1	11	12	250
+```
