@@ -84,3 +84,37 @@ The output is in the format _chromosome name_, _start_, _end_, _coverage_:
 1	9	11	249
 1	11	12	250
 ```
+
+## Comparing the coverage with the reference
+
+:pen: **Do it yourself**
+
+Download the reference genome of Phage T4 and align the reads against the
+reference, instead of the assembly. The output will have some uncovered 
+reagions like:
+
+![IGV](https://raw.githubusercontent.com/quadram-institute-bioscience/phage-annotation-workshop/main/notes/t4-igv.png)
+
+We are now interested in selecting those regions for a quick inspection.
+
+Rendering alignments in IGV is a resource intensive task, so we can zoom out up to some kilobases
+and then the coverage and reads will disappear. This problem is not present with the more compact
+BED files so we can create a BED file with our "uncovered regions" and then use it as a guide
+to inspect the uncovered regions.
+
+```bash
+# Remember to use the BAM file generated against the reference, not the assembly!
+
+bamtocov aln/T4-ref.bam | grep -w 0 > empty.bed
+```bash
+
+From IGV load the reference genome (from "Genomes") and then some tracks (the BAM, the BED and optionally the annotation file) 
+from "File".
+
+As you can see the BED file will render also for the whole genome, while the BAM file won't.
+
+![IGV](https://raw.githubusercontent.com/quadram-institute-bioscience/phage-annotation-workshop/main/notes/t4-bed.png)
+
+And if we zoom we can understand the reason for the missing parts
+
+![IGV](https://raw.githubusercontent.com/quadram-institute-bioscience/phage-annotation-workshop/main/notes/t4-bed2.png)
