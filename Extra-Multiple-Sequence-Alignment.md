@@ -35,6 +35,7 @@ GGCAGTCGATC-GTAGCAGCTGACGTAGCAG--GAAGCT
 Another popular format is Phylip.
 The format was originally defined and used in Joe Felsenstein’s 
 [PHYLIP package](http://evolution.genetics.washington.edu/phylip.html).
+The first line specifies we have 5 sequences of 42 residues.
 
 ```text
       5    42
