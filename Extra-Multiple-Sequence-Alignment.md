@@ -44,3 +44,7 @@ H. SapiensACCGGTTGGC CGTTCAGGGT ACAGGTTGGC CGTTCAGGGT AA
 Chimp     AAACCCTTGC CGTTACGCTT AAACCGAGGC CGGGACACTC AT
 Gorilla   AAACCCTTGC CGGTACGCTT AAACCATTGC CGGTACGCTT AA
 ```
+
+## Formats for the tree
+
+The [Newick format](https://en.wikipedia.org/wiki/Newick_format) is another simple text format, but to store trees!
