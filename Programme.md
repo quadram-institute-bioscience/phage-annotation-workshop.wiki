@@ -7,7 +7,7 @@
 
 ## Day 2
 
-* **Keynote**:  Andrew Kropinski
+* **Keynote**:  [Phage genomes annotation (YouTube)](https://youtu.be/eBV7hjKBsME), Andrew Kropinski
 
 * **Practical**: [Annotation of a Phage genome](Day-2%3A-Genome-Annotation-Practical), Evelien Adriaenssens
 
