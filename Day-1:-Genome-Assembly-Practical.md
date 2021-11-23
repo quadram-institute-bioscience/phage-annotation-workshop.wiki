@@ -1,6 +1,7 @@
 # _De novo_ assembly of a phage genome
 
 :movie_camera: [Quick introduction to the command line, YouTube](https://www.youtube.com/watch?v=SIMKZF2oNnU&ab_channel=AndreaTelatin)
+
 :movie_camera: [This whole practical done, YouTube](https://www.youtube.com/watch?v=LrEfJhvWYeA&t=152s&ab_channel=AndreaTelatin)
 
 Following the instructions we shared via e-mail, log in into the training 
