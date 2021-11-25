@@ -14,4 +14,4 @@
 
 ## Lecture
 
-
+🎥 [Keynote lecture on YouTube](https://youtu.be/nmsfVSruxwE)
