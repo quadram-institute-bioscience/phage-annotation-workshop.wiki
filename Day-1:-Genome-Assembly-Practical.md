@@ -192,6 +192,9 @@ Our datasets are fine, but we can try a bit of trimming to our T4. For long comm
 we can add a `\` to prevent the linebreak to be interpreted as "Run the command".
 
 ```bash
+# first create the directory in which the filtered reads will be saved
+mkdir filtered
+
 fastp -i /data/reads/illumina/T4_R1.fastq.gz -I /data/reads/illumina/T4_R2.fastq.gz \
   -o filtered/T4_R1.fq.gz -O filtered/T4_R2.fq.gz \
   --length_required 100  --detect_adapter_for_pe  \
